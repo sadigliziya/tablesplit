@@ -188,3 +188,16 @@ select test.ok(svc_record_event('evt_retry', 'x', null), 'failed event can be re
 select svc_event_result('evt_retry', 'ok');
 select test.ok(not svc_record_event('evt_retry', 'x', null), 'processed event is not retried');
 reset role;
+
+-- a refund marked failed is never applied later (e.g. by a late refund.updated)
+select id as p1x from public.payments where stripe_payment_intent_id = 'pi_A1' \gset
+set role authenticated;
+select test.act('authenticated', '00000000-0000-0000-0000-0000000000a1');
+select (request_refund(:'p1x', 100, 0, 'x') ->> 'refundId') as rf_fail \gset
+reset role;
+set role service_role;
+select test.act('service_role');
+select svc_complete_refund(:'rf_fail', null, 'failed');
+select test.eq(svc_complete_refund(:'rf_fail', 're_late', 'succeeded') ->> 'status', 'failed', 'failed refund stays failed');
+select test.eq(svc_complete_refund_checked(:'rf_fail', 're_x', 'succeeded', 'acct_EVIL') ->> 'result', 'account_mismatch', 'refund event account checked');
+reset role;

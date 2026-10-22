@@ -1,0 +1,151 @@
+{
+	"id": "evt_3UTVZQDHD5IGNPUN0S9JdPXg",
+	"object": "event",
+	"api_version": "2026-09-30.endive",
+	"created": 1792712333,
+	"data": {
+		"object": {
+			"id": "pi_3UTVZQDHD5IGNPUN0jkGXzBa",
+			"object": "payment_intent",
+			"allowed_payment_method_types": null,
+			"amount": 950,
+			"amount_capturable": 0,
+			"amount_details": {
+				"tip": {}
+			},
+			"amount_received": 0,
+			"application": null,
+			"application_fee_amount": null,
+			"automatic_payment_methods": {
+				"allow_redirects": "never",
+				"enabled": true
+			},
+			"canceled_at": null,
+			"cancellation_reason": null,
+			"capture_method": "automatic_async",
+			"client_secret": "pi_3UTVZQDHD5IGNPUN0jkGXzBa_secret_n6o5H8czYHtkBCQCD5xgOhXYM",
+			"confirmation_method": "automatic",
+			"created": 1792712332,
+			"currency": "eur",
+			"customer": null,
+			"customer_account": null,
+			"description": null,
+			"excluded_payment_method_types": null,
+			"last_payment_error": {
+				"advice_code": "try_again_later",
+				"charge": "ch_3UTVZQDHD5IGNPUN0dxE2rBQ",
+				"code": "card_declined",
+				"decline_code": "generic_decline",
+				"doc_url": "https://stripe.com/docs/error-codes/card-declined",
+				"message": "Your card was declined.",
+				"network_decline_code": "01",
+				"payment_method": {
+					"id": "pm_1UTVZQDHD5IGNPUNw0ZTHV00",
+					"object": "payment_method",
+					"allow_redisplay": "unspecified",
+					"billing_details": {
+						"address": {
+							"city": null,
+							"country": null,
+							"line1": null,
+							"line2": null,
+							"postal_code": null,
+							"state": null
+						},
+						"email": null,
+						"name": null,
+						"phone": null,
+						"tax_id": null
+					},
+					"card": {
+						"brand": "visa",
+						"checks": {
+							"address_line1_check": null,
+							"address_postal_code_check": null,
+							"cvc_check": "pass"
+						},
+						"country": "US",
+						"display_brand": "visa",
+						"exp_month": 10,
+						"exp_year": 2027,
+						"fingerprint": "3jEjYQIRelKQJAuQ",
+						"funding": "credit",
+						"generated_from": null,
+						"last4": "0002",
+						"networks": {
+							"available": [
+								"visa"
+							],
+							"preferred": null
+						},
+						"regulated_status": "unregulated",
+						"three_d_secure_usage": {
+							"supported": true
+						},
+						"wallet": null
+					},
+					"created": 1792712332,
+					"customer": null,
+					"customer_account": null,
+					"livemode": false,
+					"metadata": {},
+					"shared_payment_granted_token": null,
+					"type": "card"
+				},
+				"payment_method_type": "card",
+				"type": "card_error"
+			},
+			"latest_charge": "ch_3UTVZQDHD5IGNPUN0dxE2rBQ",
+			"livemode": false,
+			"managed_payments": {
+				"enabled": false
+			},
+			"metadata": {
+				"app": "tablesplit",
+				"purpose": "fixture"
+			},
+			"next_action": null,
+			"on_behalf_of": null,
+			"payment_method": null,
+			"payment_method_configuration_details": {
+				"id": "pmc_1UQH8MDHD5IGNPUN8qvQpu0n",
+				"parent": null
+			},
+			"payment_method_options": {
+				"card": {
+					"installments": null,
+					"mandate_options": null,
+					"network": null,
+					"request_three_d_secure": "automatic"
+				},
+				"link": {
+					"persistent_token": null
+				},
+				"mb_way": {},
+				"satispay": {}
+			},
+			"payment_method_types": [
+				"card",
+				"link",
+				"mb_way",
+				"satispay"
+			],
+			"payment_record": null,
+			"processing": null,
+			"receipt_email": null,
+			"review": null,
+			"setup_future_usage": null,
+			"shared_payment_granted_token": null,
+			"shipping": null,
+			"source": null,
+			"statement_descriptor": null,
+			"statement_descriptor_suffix": null,
+			"status": "requires_payment_method",
+			"transfer_data": null,
+			"transfer_group": null
+		}
+	},
+	"livemode": false,
+	"pending_webhooks": 0,
+	"type": "payment_intent.payment_failed"
+}

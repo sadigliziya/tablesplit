@@ -224,3 +224,29 @@ PaymentIntents created **on the connected account** (`Stripe-Account` header, di
 onboarding with Stripe test data is an owner step. Until a restaurant's account is active the owner
 may switch it to `platform_only_test_mode` (charges on the platform test account, no fee; flagged
 in the dashboard) — test mode only.
+
+---
+
+## ADR-013 — System font stack instead of Inter/Geist
+
+**Context.** The license rule allows only MIT/Apache-2.0/BSD/ISC dependencies; Inter and Geist are
+licensed under the SIL OFL. Guests are on mobile data in a restaurant.
+
+**Decision.** Use the platform UI font stack (`ui-sans-serif, system-ui, …`) with tabular figures
+for all amounts, and the platform serif stack for the landing headline. No web fonts are shipped.
+
+**Consequences.** Zero font bytes, native rendering on each device; the brand look varies slightly
+between iOS/Android/desktop.
+
+---
+
+## ADR-014 — A declined card ends that payment attempt
+
+**Context.** Stripe keeps a PaymentIntent retryable after `payment_intent.payment_failed`. Our items
+are locked to one payment row.
+
+**Decision.** On `payment_failed` the payment row becomes `failed`, its items are released
+immediately (other guests may claim them) and the PaymentIntent is canceled at Stripe so it can never
+succeed later. A retry creates a new payment and PaymentIntent.
+
+**Consequences.** Simple, auditable states; a guest retrying with another card taps "Pay" again.
