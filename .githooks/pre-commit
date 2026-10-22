@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Blocks commits that contain secrets. Uses gitleaks when installed, otherwise a regex fallback.
+set -euo pipefail
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --staged --redact --no-banner --config .gitleaks.toml
+  exit $?
+fi
+pattern='(sk|rk)_(live|test)_[0-9A-Za-z]{20,}|whsec_[0-9A-Za-z]{20,}|sb_secret_[0-9A-Za-z_-]{20,}|eyJhbGciOi[0-9A-Za-z_-]{20,}\.[0-9A-Za-z_-]{40,}'
+if git diff --cached -U0 --no-color -- . ':(exclude)*.lock' ':(exclude)pnpm-lock.yaml' \
+  | grep -E '^\+' | sed 's/whsec_test_fixture_secret//g' | grep -Eq "$pattern"; then
+  echo "pre-commit: possible secret in staged changes (gitleaks not installed; regex fallback)." >&2
+  echo "Remove it or move it to an Edge Function secret." >&2
+  exit 1
+fi
