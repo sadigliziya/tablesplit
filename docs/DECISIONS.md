@@ -137,3 +137,90 @@ staff may edit the bill during payment. Every combination must sum exactly and n
 
 **Consequences.** With a discount, item payers get the discount proportionally; rounding residue lands
 on whoever covers the last units. A refund after closing keeps the bill closed (post-hoc correction).
+
+---
+
+## ADR-009 — Realtime via Broadcast from a database trigger
+
+**Context.** Guests must see other guests' claims within about a second; the dashboard needs live
+table status. Postgres Changes would require exposing table rows to anon via RLS.
+
+**Decision.** An `AFTER INSERT/UPDATE` trigger on `bills` calls `realtime.send` whenever the bill's
+`version` or `status` changes (every ledger operation bumps the version). Topics are unguessable
+random tokens: one per bill (`bills.topic`, payload `{v, status}`) and one per restaurant
+(`restaurants.realtime_topic`, payload `{billId, tableId, status, v}`). Payloads carry no personal
+data; clients re-fetch through the RPC. Broadcast failures are swallowed so they can never roll back
+a money operation. The client falls back to polling `get_table_bill` every 2 s when the channel
+is not `SUBSCRIBED`.
+
+**Consequences.** Public channels rely on topic secrecy (same trust level as the table QR code);
+private channels with Realtime Authorization are a later hardening step.
+
+---
+
+## ADR-010 — No destructive statements: claims are released, not deleted
+
+**Context.** The Supabase connector asks for interactive confirmation of statements containing a
+`DELETE … WHERE` (even inside function bodies) and blocks `DROP`. Nobody can confirm during an
+autonomous run. Deleting claims also loses history.
+
+**Decision.** Claims get `released_at`; releasing (guest un-claim, payment failure/cancel/expiry,
+item void) sets it, nulls the payment link and marks the row shared so the one-exclusive-claim index
+ignores it. A re-claim by the same guest reactivates the row (`ON CONFLICT … DO UPDATE`). Expired
+demo tables are deactivated (`active = false`) instead of deleted. Two harmless probe functions
+(`app.probe_noop`, `app.probe_delete`, EXECUTE revoked) were created on the hosted DB while
+diagnosing this and remain until the owner removes them.
+
+**Consequences.** Claim history is preserved. Old demo rows and `rate_limits` windows accumulate;
+a periodic purge is an owner-run maintenance step (see HANDOFF_SUMMARY).
+
+---
+
+## ADR-011 — API = SECURITY INVOKER wrappers over SECURITY DEFINER bodies in a private schema
+
+**Context.** Guests and staff call RPCs that need elevated rights (guests never touch tables).
+Supabase's advisor flags SECURITY DEFINER functions in the exposed `public` schema.
+
+**Decision.** All privileged bodies live in the unexposed `app` schema with `SET search_path = ''`.
+`public` contains only one-line `SECURITY INVOKER` wrappers. EXECUTE is granted per audience: guest
+RPCs to `anon`/`authenticated`, staff RPCs to `authenticated` (membership is checked inside),
+`svc_*` RPCs to `service_role` only (Edge Functions). Everything else in `app` is revoked.
+
+**Consequences.** Security advisor: 0 findings. Adding an RPC means adding the body in `app`, a
+wrapper in `public`, and its name to the grant sweep.
+
+---
+
+## ADR-012 — Lock expiry and cleanup without pg_cron
+
+**Context.** `pg_cron` is not enabled on the project; payments lock units for 15 minutes.
+
+**Decision.** Lazy expiry: every read (`get_table_bill`), payment start and close runs
+`app.expire_locks` for that bill. The `stripe-webhook` function also sweeps `svc_expired_intents`
+and cancels their PaymentIntents at Stripe, so an abandoned PI cannot succeed later; if it still
+does, the late success is flagged and refunded automatically (ADR-007).
+
+**Consequences.** No background job is required for correctness.
+
+---
+
+## ADR-008 — Stripe API generation: Accounts v2 (Standard-equivalent) + v1 PaymentIntents
+
+**Context.** Probing the session's test key: `POST /v1/accounts` (`type=standard`) is refused for new
+Connect integrations ("create connected accounts with POST /v2/core/accounts"). The account's
+default API version is `2026-09-30.endive`.
+
+**Decision.** Connected accounts are created with **Accounts v2**: `dashboard: "full"`,
+`defaults.responsibilities = {fees_collector: "stripe", losses_collector: "stripe"}`, merchant
+configuration with `card_payments` requested, `identity.country = "de"` — the v2 equivalent of a
+Standard account (restaurant owns its Stripe dashboard, pays Stripe fees, bears disputes).
+Onboarding uses v2 Account Links (`use_case.type = account_onboarding`). Payments stay on v1:
+PaymentIntents created **on the connected account** (`Stripe-Account` header, direct charge) with
+`application_fee_amount`. Readiness = `configuration.merchant.capabilities.card_payments.status
+== "active"`, read by `connect-onboarding` (action `status`) and on `account.updated`.
+
+**Consequences.** All v2 calls pin `Stripe-Version: 2026-09-30.endive`. Hosted onboarding
+(`connect.stripe.com`) is not reachable from the build session, so completing a test account's
+onboarding with Stripe test data is an owner step. Until a restaurant's account is active the owner
+may switch it to `platform_only_test_mode` (charges on the platform test account, no fee; flagged
+in the dashboard) — test mode only.

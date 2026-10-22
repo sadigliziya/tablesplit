@@ -29,3 +29,20 @@ Result: 3 B, 6 N, plus test-strength notes. All B fixed before commit.
 - Tests strengthened: independent total oracle, per-rate VAT reconciliation, late/out-of-order
   webhooks, tip refunds, close/reopen, large prices, non-vacuity guard (>2000/2500 runs with payments).
   Mutation checks (remove balance cap, remove exclusive-claim rule, remove VAT rate cap) all fail the suite.
+
+## Phase 3 — database (2026-10-22)
+Result: 1 B, 9 N. Probed as anon/guest/staff/owner in rolled-back transactions.
+- B fixed: lazy lock expiry canceled payments that still had a live PaymentIntent and the sweep
+  never saw them → PI-backed payments get a 5-minute grace period; sweep (create-payment and
+  webhook) cancels the PI at Stripe before releasing; late successes are auto-refunded. Regression test added.
+- N fixed: guests could block staff with a pending "pay the rest" → `cancel_pending_payment` staff RPC.
+- N fixed: lookup rate limit rolled back with the exception → soft miss (`{"error":"table_not_found"}`);
+  IP taken from `cf-connecting-ip` / last `x-forwarded-for` hop.
+- N fixed: lock-order inversion (expire_locks) → bill lock first.
+- N fixed: failed webhook processing lost the event → `error:` results are re-processable.
+- N fixed: request_refund read a stale payment → re-select under lock; refunds are owner-only.
+- N fixed: attach_payment_intent accepted canceled payments / any account → status + account checks;
+  payment mode limited to connect / platform_only_test_mode.
+- N fixed: quote line order differed from the client engine → ordered by item position.
+- N accepted (documented): per-bill join cap can be exhausted by a QR holder (raised to 120/h, cap 50);
+  add_member reveals whether an email is registered (rate-limited 20/day, owner-only).
