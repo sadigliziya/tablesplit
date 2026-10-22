@@ -97,3 +97,43 @@ with `DO` assertions) and the parallel-claim concurrency test.
 
 **Consequences.** Tests exercise the real migrations and policies, but not Supabase's own
 extensions (Realtime delivery, `pg_cron`). Those are verified on the hosted project.
+
+---
+
+## ADR-007 — Split-engine money model
+
+**Context.** Guests mix "my items", even split, custom amounts and "pay the rest" on one bill, while
+staff may edit the bill during payment. Every combination must sum exactly and never over-collect.
+
+**Decision.**
+- Integer cents; percentages in integer basis points; one rounding rule (half-up via BigInt
+  `mulDivRound`) used for tips, VAT, discount scaling and fees, mirrored in SQL.
+- Allocation = largest remainder; ties go to the earlier guest (join order).
+- The claimable unit is `(item, unit index)`: a line with qty 3 has 3 units.
+- A unit's *open* amount (price − locked shares) is split equally among its unpaid claimants. A
+  pending/paid claim locks its share, so a later joiner can never cause an over-payment.
+- Exclusive vs shared is per claim: an exclusive claim blocks everyone else; shared claims can be joined.
+- A bill-level discount is split over VAT rates when it is set (fixed afterwards) and scales item
+  payments cumulatively (`scale(covered+mine) − scale(covered)`), which telescopes to exactly the
+  bill total once all units are covered.
+- Every payment is capped by the *available* balance (total − paid − pending).
+- Prices are gross (VAT included). **Per-rate VAT ledger:** each payment consumes VAT from the bill's
+  remaining per-rate amounts — item payments take their own items' rates first, overflow and amount
+  payments are allocated over what remains. A rate never receives more than it holds, so once the
+  bill is fully paid the payments' per-rate gross equals the bill's per-rate gross exactly.
+  Payment-level VAT lines are informational (guest receipt); the fiscal record is the POS/TSE
+  receipt for the whole bill (see COMPLIANCE.md).
+- Tip = separate line computed on the guest's own subtotal; "round up" lifts subtotal + tip to the
+  next euro; custom tips are capped at max(subtotal, 50 €).
+- Staff edits are rejected if the total would drop below paid + pending or any rate's remaining
+  amount would go negative. Items with pending/paid claims can't be voided or repriced.
+- **A refund comps money:** it lowers the payment *and* the bill total by the same amount, so the
+  open balance is unchanged and nobody else is asked to pay for it.
+- Payment failure, cancellation or lock expiry releases the locked units (claims removed). A success
+  that arrives after the lock was released is flagged `lateSuccess`, is not counted, and must be
+  refunded in full by the webhook layer. Other stale/out-of-order events are ignored.
+- Even split divides the *currently available* balance by the number of people still paying.
+- Limits: unit price ≤ 100 000 €, qty ≤ 999 (keeps all sums far below 2^53).
+
+**Consequences.** With a discount, item payers get the discount proportionally; rounding residue lands
+on whoever covers the last units. A refund after closing keeps the bill closed (post-hoc correction).
