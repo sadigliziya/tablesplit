@@ -60,3 +60,17 @@ Result: 1 B, 7 N. 15 Deno tests + real-Stripe integration harness pass.
 - N fixed: CORS pinned to production + this team's previews + localhost dev ports.
 - N fixed: `account.updated` must match the event's account.
 - N accepted (ADR-014): a declined card cancels the PaymentIntent and releases the items; retry = new payment.
+
+## Phase 5 — guest app (2026-10-23)
+Result: 2 B, 7 N. Unit 27/27, Playwright 3/3 (local build against the hosted Supabase).
+- B fixed: `?redirect_status=succeeded` (or a client-side "processing") showed a full "Paid" screen —
+  usable as fake proof of payment. Now "Paid — thank you!" appears only when the guest's own payment is
+  `succeeded` in the database (set by the webhook); otherwise "Payment submitted — waiting for confirmation".
+- B fixed: copy claimed "the restaurant sees it right away" → neutral, verifiable wording (de/en/tr).
+- N fixed: custom tip parsed with the integer euro parser (no float maths).
+- N fixed: Stripe redirect parameters (incl. PaymentIntent client secret) stripped from the URL on load.
+- N fixed: a failed tap no longer restores an older snapshot over a parallel tap's result.
+- N fixed: restaurant accent colour validated as #rrggbb before going into a style attribute.
+- N fixed: confirmPayment wrapped in try/finally; stepper buttons labelled; failure copy softened.
+- Also fixed during testing: out-of-order RPC responses could show a stale bill → version guard +
+  reconcile-after-settle.

@@ -1,1 +1,165 @@
 @import 'tailwindcss';
+
+/*
+ * Design tokens (docs/DESIGN.md). Semantic roles, not raw colours: components use these only.
+ * Guest app = light by default (dim restaurants, phone in hand: high contrast, warm off-white,
+ * no pure-white glare). The dashboard opts into dark mode via [data-theme='auto'].
+ */
+:root {
+	--font-sans:
+		ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+		'Noto Sans', sans-serif;
+	--font-display: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+
+	--surface: #f7f5f0; /* warm off-white page */
+	--surface-raised: #fffdf9; /* cards, sheets */
+	--surface-sunken: #eeebe4;
+	--ink: #1c1b19; /* body text: 15.8:1 on surface */
+	--ink-muted: #5c5850; /* secondary text: 6.6:1 */
+	--ink-faint: #8a857b; /* decorative only, never for essential text */
+	--line: #dcd7cc;
+	--brand: #0f766e; /* accent; restaurants may override --brand via settings */
+	--brand-ink: #ffffff;
+	--focus: #1d4ed8;
+
+	/* status roles (colour-blind-safe pairs; always shown with an icon/label too) */
+	--open: #2563eb;
+	--open-bg: #e7eefc;
+	--partial: #b45309;
+	--partial-bg: #fbf0e1;
+	--paid: #047857;
+	--paid-bg: #e2f3ec;
+	--error: #b91c1c;
+	--error-bg: #fbe9e9;
+	--demo: #7c3aed;
+	--demo-bg: #efe9fd;
+
+	--radius-sm: 8px;
+	--radius: 14px;
+	--radius-lg: 22px;
+	--shadow-sheet: 0 -8px 30px rgb(28 27 25 / 0.12);
+	--shadow-card: 0 1px 2px rgb(28 27 25 / 0.06), 0 1px 1px rgb(28 27 25 / 0.04);
+
+	--ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--dur-fast: 120ms;
+	--dur: 220ms;
+}
+
+[data-theme='dark'] {
+	--surface: #141412;
+	--surface-raised: #1d1c1a;
+	--surface-sunken: #0f0f0e;
+	--ink: #f1efe9;
+	--ink-muted: #b4afa5;
+	--ink-faint: #7d786f;
+	--line: #34322e;
+	--open: #7aa2f7;
+	--open-bg: #1b2438;
+	--partial: #f0b35b;
+	--partial-bg: #33261a;
+	--paid: #4fd1a5;
+	--paid-bg: #14302a;
+	--error: #f28b82;
+	--error-bg: #3a1d1b;
+	--demo: #b69cf7;
+	--demo-bg: #2a2140;
+	--focus: #93b4ff;
+}
+
+@media (prefers-color-scheme: dark) {
+	[data-theme='auto'] {
+		--surface: #141412;
+		--surface-raised: #1d1c1a;
+		--surface-sunken: #0f0f0e;
+		--ink: #f1efe9;
+		--ink-muted: #b4afa5;
+		--ink-faint: #7d786f;
+		--line: #34322e;
+		--open: #7aa2f7;
+		--open-bg: #1b2438;
+		--partial: #f0b35b;
+		--partial-bg: #33261a;
+		--paid: #4fd1a5;
+		--paid-bg: #14302a;
+		--error: #f28b82;
+		--error-bg: #3a1d1b;
+		--demo: #b69cf7;
+		--demo-bg: #2a2140;
+		--focus: #93b4ff;
+	}
+}
+
+@theme inline {
+	--font-sans: var(--font-sans);
+	--font-display: var(--font-display);
+	--color-surface: var(--surface);
+	--color-raised: var(--surface-raised);
+	--color-sunken: var(--surface-sunken);
+	--color-ink: var(--ink);
+	--color-muted: var(--ink-muted);
+	--color-faint: var(--ink-faint);
+	--color-line: var(--line);
+	--color-brand: var(--brand);
+	--color-brand-ink: var(--brand-ink);
+	--color-open: var(--open);
+	--color-open-bg: var(--open-bg);
+	--color-partial: var(--partial);
+	--color-partial-bg: var(--partial-bg);
+	--color-paid: var(--paid);
+	--color-paid-bg: var(--paid-bg);
+	--color-error: var(--error);
+	--color-error-bg: var(--error-bg);
+	--color-demo: var(--demo);
+	--color-demo-bg: var(--demo-bg);
+	--radius-sm: var(--radius-sm);
+	--radius-md: var(--radius);
+	--radius-lg: var(--radius-lg);
+}
+
+html {
+	background: var(--surface);
+	color: var(--ink);
+	font-family: var(--font-sans);
+	-webkit-text-size-adjust: 100%;
+	-webkit-tap-highlight-color: transparent;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	background: var(--surface);
+}
+
+.tabular {
+	font-variant-numeric: tabular-nums;
+	font-feature-settings: 'tnum' 1;
+}
+
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
