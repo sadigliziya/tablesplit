@@ -42,12 +42,11 @@
 	}
 </script>
 
-<svelte:head
-	><title>{t('dash.title')} · {BRAND_NAME}</title><meta
-		name="robots"
-		content="noindex"
-	/></svelte:head
->
+<svelte:head>
+	<title>{t('dash.title')} · {BRAND_NAME}</title>
+	<meta name="robots" content="noindex" />
+	<meta name="description" content={t('brand.tagline')} />
+</svelte:head>
 
 <div data-theme="auto" class="min-h-dvh bg-surface text-ink">
 	<header class="border-b border-line bg-raised">

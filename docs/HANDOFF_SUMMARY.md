@@ -1,6 +1,6 @@
 # Tablesplit – Handoff Summary (Run 1, 2026-10-22) — in progress
 
-**Current phase:** 8 (deploy) done, except the live card E2E, which waits on owner secrets. Next: Phase 9 (design pass).
+**Current phase:** 9 (design pass) done. Next: Phase 10 (STARTUP.md, PILOT_KIT.md and the remaining docs).
 
 **Live:** https://tablesplit-app.vercel.app (production, from `main`).
 
@@ -15,6 +15,7 @@
 | 6 Dashboard | done | email-code login, onboarding, QR PDF, live floor view, bill editor (items/void/discount/cash/close/reopen), payments + owner refunds, reports + CSV, roles; Playwright full flow |
 | 7 Landing | done | German-first landing with tap-to-start demo phone, ROI calculator (labelled assumptions), pilot waitlist (consent, honeypot, rate limit), Impressum/Datenschutz/AGB placeholders |
 | 8 Deploy | done (live card E2E blocked) | PR #1 develop→main merged; Vercel env = 3 public vars only; 4 Edge Functions redeployed (v3) and smoke-tested; Playwright 6/6 against production; bundle has no secret values; no Vercel runtime errors; Supabase advisors: only "leaked password protection" (password login unused) |
+| 9 Design | done | Lighthouse ≥ 93 perf / 100 a11y on landing, demo, table, dashboard (SEO < 90 only where `noindex` is intended); Stripe.js now lazy; screenshots + GIF in docs/screenshots; docs/DESIGN.md |
 
 ## Phase 8 results
 - `tablesplit.vercel.app` belongs to an unrelated project (a stock Next.js page). The free domain

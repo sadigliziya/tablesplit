@@ -6,7 +6,9 @@
 	let { children } = $props();
 </script>
 
-<div class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+<svelte:head><meta name="description" content={t('legal.placeholder')} /></svelte:head>
+
+<main class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
 	<a href="/" class="font-display text-xl font-semibold tracking-tight">{BRAND_NAME}</a>
 	<div class="mt-6"><Banner tone="warn">{t('legal.placeholder')}</Banner></div>
 	<article
@@ -20,4 +22,4 @@
 		<a class="inline-flex min-h-11 items-center" href="/datenschutz">{t('land.footer.privacy')}</a>
 		<a class="inline-flex min-h-11 items-center" href="/agb">{t('land.footer.terms')}</a>
 	</nav>
-</div>
+</main>
