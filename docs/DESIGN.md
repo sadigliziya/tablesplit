@@ -32,7 +32,7 @@ Components only use semantic roles, never raw colours:
 | Role | Light | Use |
 |---|---|---|
 | `surface` / `raised` / `sunken` | #f7f5f0 / #fffdf9 / #eeebe4 | page, cards and sheets, wells |
-| `ink` / `ink-muted` | #1c1b19 (15.8:1) / #5c5850 (6.6:1) | body text / secondary text |
+| `ink` / `ink-muted` | #1c1b19 (15.8:1) / #5c5850 (6.5:1) | body text / secondary text |
 | `ink-faint` | #8a857b | decorative only, never essential text |
 | `brand` | #0f766e (restaurants may override it with a validated #rrggbb) | primary actions |
 | `open` / `partial` / `paid` / `error` / `demo` | blue / amber / green / red / violet, each with a `-bg` | status |
@@ -44,8 +44,8 @@ Typography uses the system UI font stack for text and a system serif for display
 no web-font download, no licence question).
 
 ## Layout rules
-- Mobile first. The guest app is checked at 375 px and 390 px, and every page has a Playwright overflow
-  assertion (`scrollWidth ≤ clientWidth`).
+- Mobile first. The Playwright specs run the landing and guest pages at 375 px and the dashboard at 390 px,
+  and each checks for horizontal overflow (`scrollWidth ≤ clientWidth`).
 - Grids use `minmax(0, 1fr)` so long item names truncate instead of widening the page.
 - The `Segmented` control switches to a 2×2 grid when it has more than three options.
 
@@ -61,7 +61,9 @@ no web-font download, no licence question).
 
 Fixes from this pass:
 - Stripe.js (274 KB) was loaded on every guest page view. It now loads only when the payment form opens
-  (`@stripe/stripe-js/pure`). On `/demo`, LCP went from 4.8 s to 2.6 s and TBT from 200 ms to 20 ms.
+  (`@stripe/stripe-js/pure`). On `/demo`, LCP went from 4.8 s (live, before) to 2.6 s and TBT from
+  200 ms to 20 ms (local production build, after; 2026-10-23). A side effect is that Stripe's fraud signals
+  start when the form opens, not on page load.
 - The VAT note had insufficient contrast and sat inside a `<dl>`. Static favicon (no 404 in the console),
   page descriptions, `lang="de"` by default, and a `<main>` landmark on the legal pages.
 

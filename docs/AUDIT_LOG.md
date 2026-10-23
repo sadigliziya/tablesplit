@@ -116,3 +116,15 @@ Result: 0 B, 3 N (diff of the deploy fixes: onboarding return URL, production or
 - N checked: `APP_URL` is not set as a function secret, so the code default (production origin) applies.
 - Live checks: Playwright 6/6 against production; the 4 functions are smoke-tested (expected 400/401/503 answers,
   correct CORS); the bundle has no secret values; no Vercel runtime errors.
+
+## Phase 9 — design pass (2026-10-23)
+Result: 0 B, 4 N. Unit 34/34, Playwright 7/7 (local build).
+- Checked: lazy Stripe.js still passes the publishable key and the server's `stripeAccount`; no money path
+  changed. Screenshots and the GIF show only demo/test data.
+- N fixed: DESIGN.md claimed an overflow check on every page. The guest spec now runs at 375 px with an
+  overflow assertion, and the text says exactly which specs check what.
+- N fixed: before/after performance numbers are labelled live vs local build, with the date.
+- N fixed: ink-muted contrast is 6.5:1 (it said 6.6).
+- N noted in DESIGN.md: with lazy Stripe.js, Stripe's fraud signals start when the payment form opens.
+- Added in this phase (spec gaps): `PosAdapter` interface with `StandaloneAdapter` and a tested
+  `MockPosAdapter` (integer cents, idempotent `markPaid`, no overpay); `/design` showcase route (noindex).
