@@ -1,10 +1,7 @@
 <script lang="ts">
-	import {
-		loadStripe,
-		type PaymentIntentResult,
-		type Stripe,
-		type StripeElements
-	} from '@stripe/stripe-js';
+	// `pure` loads Stripe.js only when a guest actually opens the payment form, not on page load
+	import { loadStripe } from '@stripe/stripe-js/pure';
+	import type { PaymentIntentResult, Stripe, StripeElements } from '@stripe/stripe-js';
 	import * as env from '$app/env/public';
 	import { createPayment, quotePayment } from '#lib/api/guest.js';
 	import { errorKey, toApiError } from '#lib/api/errors.js';
@@ -248,7 +245,7 @@
 					bind:value={email}
 					aria-invalid={!emailOk}
 				/>
-				<span class="text-xs text-faint">{t('guest.email.note')}</span>
+				<span class="text-xs text-muted">{t('guest.email.note')}</span>
 			</label>
 			{#if error}<Banner tone="error">{error}</Banner>{/if}
 			<Button size="lg" full loading={busy} disabled={subtotal <= 0 || !emailOk} onclick={toCard}>

@@ -435,10 +435,10 @@
 					<dt>{t('guest.open')}</dt>
 					<dd><Money cents={bill.openCents} /></dd>
 				</div>
-				{#if bill.items[0]}<p class="pt-1 text-xs text-faint">
-						{t('guest.vat', { rate: percent(bill.items[0].vatRateBps) })}
-					</p>{/if}
 			</dl>
+			{#if bill.items[0]}<p class="px-4 pt-1 text-xs text-muted">
+					{t('guest.vat', { rate: percent(bill.items[0].vatRateBps) })}
+				</p>{/if}
 
 			{#if view.restaurant.isDemo && !embedded}
 				<Button

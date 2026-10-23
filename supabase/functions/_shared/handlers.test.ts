@@ -32,7 +32,7 @@ function fakes(rpcImpl: (fn: string, args: Record<string, unknown>) => unknown =
 			return Promise.resolve({});
 		},
 		webhookSecrets: { platform: SECRET, connect: CONNECT_SECRET },
-		appUrl: 'https://tablesplit.vercel.app',
+		appUrl: 'https://tablesplit-app.vercel.app',
 		getUser: (jwt) => Promise.resolve(jwt === 'owner-jwt' ? { id: 'user-1', email: 'o@example.test' } : null),
 	};
 	return { deps, rpcCalls, stripeCalls };
@@ -300,6 +300,11 @@ Deno.test('connect-onboarding: owner only; creates a v2 account once and returns
 	const acct = stripeCalls.find((c) => c.path === '/v2/core/accounts')!;
 	assertEquals(acct.idempotencyKey, 'acct-r1');
 	assertEquals((acct.params as Record<string, unknown>).dashboard, 'full');
+	const link = stripeCalls.find((c) => c.path === '/v2/core/account_links')!;
+	const ob = ((link.params as Record<string, unknown>).use_case as Record<string, Record<string, string>>)
+		.account_onboarding;
+	assertEquals(ob.return_url, 'https://tablesplit-app.vercel.app/dashboard/r1/setup?stripe=return');
+	assertEquals(ob.refresh_url, 'https://tablesplit-app.vercel.app/dashboard/r1/setup?stripe=refresh');
 	const denied = fakes(() => null);
 	const r2 = await connectOnboarding(
 		post('https://x', { restaurantId: 'r1', action: 'start' }, { Authorization: 'Bearer owner-jwt' }),

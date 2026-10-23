@@ -44,3 +44,14 @@ test('waitlist: consent is required and a honeypot submission is accepted silent
 	await send.click();
 	await expect(page.getByRole('status')).toHaveText('Thank you! We will get in touch.');
 });
+
+test('design system page renders every component without overflow', async ({ page }) => {
+	await page.goto('/design?lang=en');
+	await expect(page.getByRole('heading', { level: 1 })).toContainText('design system');
+	await page.getByText('Dark', { exact: true }).click();
+	await expect(page.locator('main[data-theme="dark"]')).toHaveCount(1);
+	const overflow = await page.evaluate(
+		() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+	);
+	expect(overflow).toBeLessThanOrEqual(0);
+});

@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 
 // Runs against `pnpm preview` (local build + hosted Supabase) or E2E_BASE_URL (live).
 
+test.use({ viewport: { width: 375, height: 812 } });
+
 test('an invalid table code explains what to do', async ({ page }) => {
 	await page.goto('/t/not-a-real-code?lang=en');
 	await expect(page.getByText(/table code is not valid/i)).toBeVisible();
@@ -14,6 +16,10 @@ test('demo: join, claim and share items, the pay bar follows; language switch wo
 	await page.getByPlaceholder(/Your name/).fill('E2E');
 	await page.getByRole('button', { name: /^Join$/ }).click();
 	await expect(page.getByText(/You are E2E/)).toBeVisible();
+	const overflow = await page.evaluate(
+		() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+	);
+	expect(overflow).toBeLessThanOrEqual(0);
 	await page
 		.getByRole('button', { name: /^Pizza Margherita/ })
 		.first()
