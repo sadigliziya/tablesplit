@@ -128,3 +128,13 @@ Result: 0 B, 4 N. Unit 34/34, Playwright 7/7 (local build).
 - N noted in DESIGN.md: with lazy Stripe.js, Stripe's fraud signals start when the payment form opens.
 - Added in this phase (spec gaps): `PosAdapter` interface with `StandaloneAdapter` and a tested
   `MockPosAdapter` (integer cents, idempotent `markPaid`, no overpay); `/design` showcase route (noindex).
+
+## Phase 10 — startup and project docs (2026-10-23)
+Result: 0 B, 5 N. 18 doc claims spot-checked against code/tests (16 exact). Unit 35/35.
+- N fixed: SECURITY.md concurrency claim now matches the test (10 parallel full-amount cash payments).
+- N fixed: STARTUP.md no longer says the platform fee is owner-configurable (operator-set per restaurant).
+- N fixed: `StandaloneAdapter.markPaid` books each `paymentRef` once; cash tips are documented as not tracked.
+- N fixed: `MockPosAdapter.markPaid` treats retries after close and duplicate refs in one batch as no-ops.
+- N fixed: `billTotalCents` validates integer prices, positive quantities and the discount. Tests added.
+- Also: removed the unused `@lucide/svelte` dependency. Flagged `pako` ("MIT AND Zlib", via pdf-lib)
+  for an owner decision in THIRD_PARTY.md.

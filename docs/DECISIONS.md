@@ -250,3 +250,46 @@ immediately (other guests may claim them) and the PaymentIntent is canceled at S
 succeed later. A retry creates a new payment and PaymentIntent.
 
 **Consequences.** Simple, auditable states; a guest retrying with another card taps "Pay" again.
+
+---
+
+## ADR-015 — Production domain `tablesplit-app.vercel.app`
+
+**Context.** The spec asks for the free `*.vercel.app` URL. `tablesplit.vercel.app` belongs to an
+unrelated project (a stock Next.js page). The Vercel project's original domain contains the name of a
+consumer expense-splitting app, which the brand rule forbids.
+
+**Decision.** Add the free domain `tablesplit-app.vercel.app` to the project and use it everywhere: printed
+QR codes (`SITE_URL`), the Edge Function CORS allow-list and fallback, and the Stripe onboarding
+return URL. The foreign domain is no longer allowed by CORS. Previews print production URLs on QR sheets.
+
+**Consequences.** Printed QR codes are stable. The old project domain still exists, and its removal is an
+owner step. A custom domain later only needs `SITE_URL`, the CORS pattern and the Supabase Auth URLs
+changed.
+
+---
+
+## ADR-016 — Load Stripe.js only when the payment form opens
+
+**Context.** Importing `@stripe/stripe-js` injects Stripe.js (about 274 KB) on every guest page view. On a
+throttled phone this delayed the bill (LCP 4.8 s) and blocked the main thread.
+
+**Decision.** Use the `@stripe/stripe-js/pure` entry. Stripe.js loads when a guest opens the payment
+sheet.
+
+**Consequences.** LCP dropped to about 2.6 s and TBT to 20 ms (local build). Stripe's fraud signals start
+when the payment form opens rather than on page load. Revisit this if Radar results suffer.
+
+---
+
+## ADR-017 — Code-first design system, no Figma in this run
+
+**Context.** The spec makes Figma optional and says it must never block a phase. The usage budget is
+limited.
+
+**Decision.** Tokens live in `app.css` (semantic roles, light and dark), the components in `lib/ui`, and
+the living style guide is the `/design` route (noindex). The six key screens are documented as
+screenshots in `docs/DESIGN.md` instead of Figma frames.
+
+**Consequences.** One source of truth, the code. A Figma library can be generated from `/design` later
+if a designer joins.

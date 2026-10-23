@@ -44,7 +44,6 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"@lucide/svelte": "^1.61.0",
 		"@stripe/stripe-js": "^10.1.0",
 		"@supabase/supabase-js": "^2.118.0",
 		"pdf-lib": "^1.17.1",

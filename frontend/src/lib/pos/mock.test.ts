@@ -30,10 +30,29 @@ describe('MockPosAdapter', () => {
 			{ paymentRef: 'p4', method: 'cash', amountCents: 1500, tipCents: 0 }
 		]);
 		expect(await pos.getOpenBill('T1')).toBeNull();
+		// a retry after closing is a no-op, not an error
+		await pos.markPaid(bill.ref, [
+			{ paymentRef: 'p4', method: 'cash', amountCents: 1500, tipCents: 0 }
+		]);
 		expect(seen.at(-1)).toBeNull();
 		off();
 		pos.order('T1', 1);
 		expect(seen.at(-1)).toBeNull(); // unsubscribed
 		expect((await pos.getOpenBill('T1'))!.ref).not.toBe(bill.ref); // a new bill after closing
+	});
+
+	it('counts a duplicated payment ref in one batch once and rejects invalid totals', async () => {
+		const pos = new MockPosAdapter(() => 0);
+		const bill = pos.order('T2', 0); // 12.50
+		const p = { paymentRef: 'x', method: 'cash' as const, amountCents: 1250, tipCents: 0 };
+		await pos.markPaid(bill.ref, [p, p]);
+		expect(await pos.getOpenBill('T2')).toBeNull();
+		expect(() => billTotalCents({ items: [], discountCents: 1 })).toThrow('discount exceeds bill');
+		expect(() =>
+			billTotalCents({
+				items: [{ ref: 'a', name: 'x', unitPriceCents: 1.5, qty: 1, vatRateBps: 1900 }],
+				discountCents: 0
+			})
+		).toThrow(/integer/);
 	});
 });
