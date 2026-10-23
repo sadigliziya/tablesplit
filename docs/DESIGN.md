@@ -49,15 +49,17 @@ no web-font download, no licence question).
 - Grids use `minmax(0, 1fr)` so long item names truncate instead of widening the page.
 - The `Segmented` control switches to a 2×2 grid when it has more than three options.
 
-## Measured (Lighthouse 13.5, mobile emulation)
-| Page | Perf | A11y | Best practices | SEO |
-|---|---|---|---|---|
-| `/` (landing, live) | 95 | 100 | 100 | 100 |
-| `/demo` (local production build, after the fixes below) | 93 | 100 | 100 | 100 |
-| `/dashboard` (local build) | 96 | 100 | 100 | 54* |
-| `/t/<code>` (local build) | 93 | 100 | 100 | 63* |
+## Measured (Lighthouse 13.5, mobile emulation, live production, 2026-10-23, commit 7cbea91)
+| Page | Perf | A11y | Best practices | SEO | LCP |
+|---|---|---|---|---|---|
+| `/` landing | 95 | 100 | 100 | 100 | 1.7 s |
+| `/demo` | 95 | 100 | 100 | 100 | 2.4 s |
+| `/t/<code>` guest table | 96 | 100 | 100 | 63* | 2.4 s |
+| `/dashboard` (sign-in) | 99 | 100 | 100 | 63* | 1.6 s |
+| `/impressum` | 100 | 100 | 100 | 100 | 1.0 s |
+| `/design` | 100 | 100 | 100 | 63* | 1.3 s |
 
-\* `noindex` on purpose: table links and the dashboard must not be indexed.
+\* `noindex` on purpose: table links, the dashboard and the style guide must not be indexed.
 
 Fixes from this pass:
 - Stripe.js (274 KB) was loaded on every guest page view. It now loads only when the payment form opens

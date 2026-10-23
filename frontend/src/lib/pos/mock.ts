@@ -40,13 +40,18 @@ export class MockPosAdapter implements PosAdapter {
 	}
 
 	async markPaid(billRef: string, payments: PosPayment[]): Promise<void> {
-		const b = [...this.bills.values()].find((x) => x.ref === billRef);
-		if (!b || b.status !== 'open') throw new Error('bill_not_open');
 		for (const p of payments) {
 			assertCents(p.amountCents, 'amountCents');
 			assertCents(p.tipCents, 'tipCents');
 		}
-		const fresh = payments.filter((p) => !this.booked.has(p.paymentRef)); // retries are no-ops
+		// retries (also after the bill closed) and duplicates within one batch are no-ops
+		const refs = new Set<string>();
+		const fresh = payments.filter(
+			(p) => !this.booked.has(p.paymentRef) && !refs.has(p.paymentRef) && refs.add(p.paymentRef)
+		);
+		if (!fresh.length) return;
+		const b = [...this.bills.values()].find((x) => x.ref === billRef);
+		if (!b || b.status !== 'open') throw new Error('bill_not_open');
 		const amount = fresh.reduce((s, p) => s + p.amountCents, 0);
 		if (b.paidCents + amount > billTotalCents(b)) throw new Error('amount_exceeds_open');
 		fresh.forEach((p) => this.booked.add(p.paymentRef));

@@ -44,8 +44,17 @@ export interface PosAdapter {
 	markPaid(billRef: string, payments: PosPayment[]): Promise<void>;
 }
 
-export const billTotalCents = (b: Pick<PosBill, 'items' | 'discountCents'>) =>
-	b.items.reduce((s, i) => s + i.unitPriceCents * i.qty, 0) - b.discountCents;
+export function billTotalCents(b: Pick<PosBill, 'items' | 'discountCents'>): number {
+	assertCents(b.discountCents, 'discountCents');
+	const gross = b.items.reduce((s, i) => {
+		assertCents(i.unitPriceCents, 'unitPriceCents');
+		if (!Number.isSafeInteger(i.qty) || i.qty < 1)
+			throw new Error('qty must be a positive integer');
+		return s + i.unitPriceCents * i.qty;
+	}, 0);
+	if (b.discountCents > gross) throw new Error('discount exceeds bill');
+	return gross - b.discountCents;
+}
 
 export function assertCents(n: number, what: string) {
 	if (!Number.isSafeInteger(n) || n < 0)

@@ -9,6 +9,7 @@ import type { PosAdapter, PosBill, PosPayment } from './adapter.js';
  */
 export class StandaloneAdapter implements PosAdapter {
 	readonly kind = 'standalone';
+	private booked = new Set<string>();
 
 	constructor(
 		private restaurantId: string,
@@ -49,10 +50,21 @@ export class StandaloneAdapter implements PosAdapter {
 		return () => void supabase().removeChannel(ch);
 	}
 
+	/**
+	 * Books cash/terminal amounts once per `paymentRef` (retries are no-ops within this adapter; the
+	 * database additionally caps external payments at the open amount). Cash tips are not tracked by
+	 * Tablesplit, so `tipCents` is not booked here.
+	 */
 	async markPaid(billRef: string, payments: PosPayment[]): Promise<void> {
 		for (const p of payments) {
-			if (p.method === 'card') continue;
-			await staff.recordCash(billRef, p.amountCents, p.method);
+			if (p.method === 'card' || this.booked.has(p.paymentRef)) continue;
+			this.booked.add(p.paymentRef);
+			try {
+				await staff.recordCash(billRef, p.amountCents, p.method);
+			} catch (e) {
+				this.booked.delete(p.paymentRef);
+				throw e;
+			}
 		}
 	}
 }
