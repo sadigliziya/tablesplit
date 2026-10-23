@@ -55,7 +55,7 @@ export const connectOnboarding: Handler = async (req, deps) => {
 			accountId = acc.id as string;
 			await deps.rpc('svc_set_stripe_account', { p_restaurant: r.id, p_account: accountId });
 		}
-		const back = `${deps.appUrl}/dashboard/${r.id}/settings`;
+		const back = `${deps.appUrl}/dashboard/${r.id}/setup`;
 		const link = await deps.stripe({
 			method: 'POST',
 			path: '/v2/core/account_links',
