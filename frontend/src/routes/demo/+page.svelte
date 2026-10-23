@@ -25,7 +25,10 @@
 	});
 </script>
 
-<svelte:head><title>{t('demo.title')} · {BRAND_NAME}</title></svelte:head>
+<svelte:head>
+	<title>{t('demo.title')} · {BRAND_NAME}</title>
+	<meta name="description" content={t('land.hero.phoneNote')} />
+</svelte:head>
 
 {#if code}
 	<GuestTable
