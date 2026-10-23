@@ -138,3 +138,14 @@ Result: 0 B, 5 N. 18 doc claims spot-checked against code/tests (16 exact). Unit
 - N fixed: `billTotalCents` validates integer prices, positive quantities and the discount. Tests added.
 - Also: removed the unused `@lucide/svelte` dependency. Flagged `pako` ("MIT AND Zlib", via pdf-lib)
   for an owner decision in THIRD_PARTY.md.
+
+## Phase 11 — final checks (2026-10-23)
+The cross-cutting audit was not completed. These checks were run directly instead:
+- Full-history secret scan (17 commits): no Stripe secret/restricted keys, webhook secrets, `sb_secret_`,
+  JWTs or private keys; the publishable keys are not committed either. gitleaks runs in CI.
+- No attribution trailers in any commit message. The owner email appears only in commit metadata, never
+  in file content.
+- Every table has RLS enabled; there are no `SECURITY DEFINER` functions in `public`; the frontend reads
+  only the 3 `PUBLIC_*` env vars.
+- Brand grep: the forbidden name appears only in the repo name / old Vercel domain (owner steps).
+- All suites green: SQL/RLS/concurrency, Deno 15/15, unit 35/35, Playwright 7/7 live and local.
