@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+frontend/.svelte-kit/
+frontend/build/
+frontend/.vercel/
+.vercel/
+.output/
+dist/
+
+# env & secrets (never commit real values)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+supabase/.temp/
+supabase/.branches/
+supabase/functions/.env
+
+# test output
+frontend/test-results/
+frontend/playwright-report/
+coverage/
+
+# OS / editors
+.DS_Store
+*.log
+.idea/

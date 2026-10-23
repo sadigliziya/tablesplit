@@ -1,0 +1,21 @@
+title = "Tablesplit gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "stripe-any-key"
+description = "Stripe secret, restricted or webhook key"
+regex = '''\b(sk|rk)_(test|live)_[0-9a-zA-Z]{20,}\b|\bwhsec_[0-9a-zA-Z]{20,}\b'''
+keywords = ["sk_test_", "sk_live_", "rk_test_", "rk_live_", "whsec_"]
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret / service-role key"
+regex = '''\bsb_secret_[0-9a-zA-Z_-]{20,}\b'''
+keywords = ["sb_secret_"]
+
+[allowlist]
+description = "Placeholders and recorded test fixtures"
+paths = ['''supabase/functions/_shared/fixtures/.*''']
+regexes = ['''_<placeholder>''', '''whsec_test_fixture_secret''']
