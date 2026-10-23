@@ -14,7 +14,7 @@ export function depsFromEnv(): Deps {
 		// test-mode keys only; without a key the payment endpoints answer 503 instead of crashing
 		stripe: stripeKey.startsWith('sk_test_') ? createStripeClient(stripeKey) : null,
 		webhookSecrets: { platform: env('STRIPE_WEBHOOK_SECRET_PLATFORM'), connect: env('STRIPE_WEBHOOK_SECRET_CONNECT') },
-		appUrl: env('APP_URL') || 'https://tablesplit.vercel.app',
+		appUrl: env('APP_URL') || 'https://tablesplit-app.vercel.app',
 		getUser: async (jwt) => {
 			const res = await fetch(`${url}/auth/v1/user`, { headers: { apikey: anon, Authorization: `Bearer ${jwt}` } });
 			if (!res.ok) return null;

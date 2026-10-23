@@ -32,7 +32,7 @@ function fakes(rpcImpl: (fn: string, args: Record<string, unknown>) => unknown =
 			return Promise.resolve({});
 		},
 		webhookSecrets: { platform: SECRET, connect: CONNECT_SECRET },
-		appUrl: 'https://tablesplit.vercel.app',
+		appUrl: 'https://tablesplit-app.vercel.app',
 		getUser: (jwt) => Promise.resolve(jwt === 'owner-jwt' ? { id: 'user-1', email: 'o@example.test' } : null),
 	};
 	return { deps, rpcCalls, stripeCalls };

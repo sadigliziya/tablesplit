@@ -1,14 +1,14 @@
 // CORS and JSON helpers. Allowed browser origins: production, Vercel previews of this project, localhost.
 
 // Production, this project's previews (team slug pinned) and local dev servers. Auth is by bearer
-// token, never cookies, so CORS is defence in depth only.
+// token, never cookies, so CORS is defence in depth only. (tablesplit.vercel.app is not ours.)
 const ORIGIN_RE =
-	/^https:\/\/tablesplit(-[a-z0-9-]+-sadigliziyas-projects)?\.vercel\.app$|^http:\/\/localhost:(5173|4173)$/;
+	/^https:\/\/tablesplit-app\.vercel\.app$|^https:\/\/tablesplit-[a-z0-9-]+-sadigliziyas-projects\.vercel\.app$|^http:\/\/localhost:(5173|4173)$/;
 
 export function corsHeaders(req: Request): Record<string, string> {
 	const origin = req.headers.get('Origin') ?? '';
 	return {
-		'Access-Control-Allow-Origin': ORIGIN_RE.test(origin) ? origin : 'https://tablesplit.vercel.app',
+		'Access-Control-Allow-Origin': ORIGIN_RE.test(origin) ? origin : 'https://tablesplit-app.vercel.app',
 		'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 		'Access-Control-Allow-Methods': 'POST, OPTIONS',
 		Vary: 'Origin',

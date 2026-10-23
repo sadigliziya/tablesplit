@@ -9,21 +9,21 @@ describe('QR sheet', () => {
 			label: `Tisch ${i + 1}`,
 			code: `code${i}`
 		}));
-		const bytes = await buildQrSheet('Café Müller', tables, 'https://tablesplit.vercel.app/');
+		const bytes = await buildQrSheet('Café Müller', tables, 'https://tablesplit-app.vercel.app/');
 		const pdf = await PDFDocument.load(bytes);
 		expect(pdf.getPageCount()).toBe(2);
 		const { width, height } = pdf.getPage(0).getSize();
 		expect(Math.round(width)).toBe(595);
 		expect(Math.round(height)).toBe(842);
-		expect(tableUrl('https://tablesplit.vercel.app/', 'abc')).toBe(
-			'https://tablesplit.vercel.app/t/abc'
+		expect(tableUrl('https://tablesplit-app.vercel.app/', 'abc')).toBe(
+			'https://tablesplit-app.vercel.app/t/abc'
 		);
 	});
 	it('renders Turkish names instead of failing on letters Helvetica lacks', async () => {
 		const bytes = await buildQrSheet(
 			'Kebapçı Şükrü Ağa',
 			[{ label: 'Masa ı 1 ✓', code: 'x' }],
-			'https://tablesplit.vercel.app'
+			'https://tablesplit-app.vercel.app'
 		);
 		expect((await PDFDocument.load(bytes)).getPageCount()).toBe(1);
 	});
