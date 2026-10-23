@@ -33,6 +33,7 @@ test('owner onboards a restaurant, runs a bill to closed and sees it in reports'
 	const name = `E2E Bistro ${Date.now().toString(36)}`;
 	await page.getByLabel('Restaurant name').fill(name);
 	await page.getByRole('button', { name: 'Create a restaurant' }).click();
+	// create_restaurant allows 10 per user per day: more runs than that in one day fail here.
 	await expect(page).toHaveURL(/\/setup$/);
 
 	// tables + QR sheet + platform test mode (no connected account in this environment)

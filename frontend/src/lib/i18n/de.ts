@@ -206,7 +206,7 @@ export const de: Messages = {
 	'land.nav.demo': 'Live-Demo',
 	'land.nav.pilot': 'Pilot werden',
 	'land.nav.login': 'Restaurant-Login',
-	'land.hero.title': 'Deine Gäste zahlen am Tisch. Fair geteilt, in Sekunden.',
+	'land.hero.title': 'Deine Gäste zahlen am Tisch. Fair geteilt, auf den Cent.',
 	'land.hero.body':
 		'Ein dauerhafter QR-Code auf jedem Tisch. Gäste sehen die Live-Rechnung, wählen, was sie hatten, geben Trinkgeld und zahlen mit dem eigenen Handy — ohne App, ohne Konto. Du siehst jeden Tisch in Echtzeit abschließen.',
 	'land.hero.demo': 'Live-Demo ausprobieren',
@@ -222,7 +222,7 @@ export const de: Messages = {
 		'Alle tippen an, was sie hatten, teilen ein Gericht, teilen gleich auf oder zahlen den Rest. Steuer und Trinkgeld werden centgenau fair verteilt.',
 	'land.how.3.title': 'Bezahlen',
 	'land.how.3.body':
-		'Karte, Apple Pay oder Google Pay. Das Geld geht auf dein eigenes Stripe-Konto; der Tisch erscheint auf deinem Dashboard als bezahlt.',
+		'Per Karte oder Wallet wie Apple Pay oder Google Pay, sofern Stripe sie anbietet. Das Geld geht auf dein eigenes Stripe-Konto; der Tisch erscheint auf deinem Dashboard als bezahlt.',
 	'land.pitch.title': 'Gemacht für inhabergeführte Restaurants, Cafés und Bars',
 	'land.pitch.1': 'Keine Hardware: ein ausgedruckter QR-Bogen genügt.',
 	'land.pitch.2':
@@ -231,7 +231,7 @@ export const de: Messages = {
 		'Bar und Kartenterminal funktionieren weiter: erfasse sie im Dashboard, damit jeder offene Betrag stimmt.',
 	'land.pitch.4': 'Die Preise legen wir gemeinsam mit unseren ersten Pilot-Restaurants fest.',
 	'land.pitch.fiscal':
-		'Wichtig in Deutschland: App-Zahlungen ersetzen nicht deine TSE-gesicherte Kasse. Jede Zahlung muss weiterhin in deiner Kasse gebucht werden — siehe unsere Compliance-Hinweise.',
+		'Wichtig in Deutschland: App-Zahlungen ersetzen nicht deine TSE-gesicherte Kasse. Jede Zahlung muss weiterhin in deiner Kasse gebucht werden.',
 	'land.roi.title': 'Grobe Zeit-Rechnung',
 	'land.roi.note':
 		'Jede Zahl hier ist eine Annahme, die du ändern kannst. Wir behaupten diese Werte nicht — miss sie in deinem eigenen Restaurant.',
@@ -255,6 +255,10 @@ export const de: Messages = {
 	'land.footer.privacy': 'Datenschutz',
 	'land.footer.terms': 'AGB',
 	'land.footer.note': 'MVP im Stripe-Testmodus. Es werden keine echten Zahlungen verarbeitet.',
+	'land.hero.start': 'Live-Demo starten',
+	'land.nav.main': 'Hauptmenü',
+	'land.footer.legal': 'Rechtliches',
+	'land.wait.honeypot': 'Dieses Feld leer lassen',
 	'legal.placeholder':
 		'PLATZHALTER-VORLAGE — muss vor dem Start von einer Anwältin / einem Anwalt geprüft und vervollständigt werden. Keine Rechtsberatung.',
 	'error.unit_taken': 'Diese Position hat schon jemand anderes gewählt.',

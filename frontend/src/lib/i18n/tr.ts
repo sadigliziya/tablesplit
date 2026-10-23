@@ -198,7 +198,7 @@ export const tr: Messages = {
 	'land.nav.demo': 'Canlı demo',
 	'land.nav.pilot': 'Pilot ol',
 	'land.nav.login': 'Restoran girişi',
-	'land.hero.title': 'Misafirlerin masada öder. Adil paylaşım, saniyeler içinde.',
+	'land.hero.title': 'Misafirlerin masada öder. Kuruşu kuruşuna adil paylaşım.',
 	'land.hero.body':
 		'Her masada kalıcı bir QR kod. Misafirler canlı hesabı görür, ne yediğini seçer, bahşiş ekler ve kendi telefonuyla öder — uygulama yok, hesap yok. Her masanın kapanışını anlık görürsün.',
 	'land.hero.demo': 'Canlı demoyu dene',
@@ -213,7 +213,7 @@ export const tr: Messages = {
 		'Herkes ne yediğine dokunur, bir yemeği paylaşır, eşit böler ya da kalanı öder. Vergi ve bahşiş kuruşuna kadar adil paylaştırılır.',
 	'land.how.3.title': 'Öde',
 	'land.how.3.body':
-		'Kart, Apple Pay veya Google Pay. Para kendi Stripe hesabına gider; masa panelinde ödendi olarak görünür.',
+		'Kartla ya da Stripe’ın sunduğu Apple Pay veya Google Pay gibi bir cüzdanla. Para kendi Stripe hesabına gider; masa panelinde ödendi olarak görünür.',
 	'land.pitch.title': 'Bağımsız restoranlar, kafeler ve barlar için',
 	'land.pitch.1': 'Donanım yok: yazdırılmış bir QR sayfası yeterli.',
 	'land.pitch.2': 'Satıcı sen kalırsın: ödemeler Stripe’tan hesabına gelir, paranı asla tutmayız.',
@@ -245,6 +245,10 @@ export const tr: Messages = {
 	'land.footer.privacy': 'Gizlilik',
 	'land.footer.terms': 'Şartlar',
 	'land.footer.note': 'Stripe test modunda MVP. Gerçek ödeme işlenmez.',
+	'land.hero.start': 'Canlı demoyu başlat',
+	'land.nav.main': 'Ana menü',
+	'land.footer.legal': 'Yasal',
+	'land.wait.honeypot': 'Bu alanı boş bırakın',
 	'legal.placeholder':
 		'YER TUTUCU ŞABLON — yayından önce bir avukat tarafından incelenmeli ve tamamlanmalıdır. Hukuki tavsiye değildir.',
 	'error.unit_taken': 'Bu kalemi başka biri zaten seçti.',

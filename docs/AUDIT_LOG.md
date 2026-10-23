@@ -89,3 +89,17 @@ Result: 1 B, 7 N. Unit 33/33, Playwright 4/4 (local build against the hosted Sup
 - N fixed: live updates no longer reset the VAT dropdown while staff enter an item.
 - N fixed: separate "not found or no access" message instead of "only owners" for missing tables/restaurants.
 - N fixed: login copy no longer says "6-digit" (the field accepts 6–10 digit codes).
+
+## Phase 7 — landing page, waitlist, legal placeholders (2026-10-23)
+Result: 0 B, 8 N. Unit 33/33, Playwright 6/6 (landing at 375px, waitlist honeypot, guest, dashboard).
+- N fixed: the hero phone no longer starts a demo session on every page view; it starts on a tap
+  (crawlers and drive-by visits can't use up the global demo rate limit).
+- N fixed: `frame-ancestors 'self'` + `X-Frame-Options: SAMEORIGIN` (clickjacking), plus nosniff and
+  referrer policy, via `hooks.server.ts` and `vercel.json` (static/prerendered files).
+- N fixed: privacy link in the consent label opens in a new tab (form input is kept).
+- N fixed: honeypot labelled "leave this field empty" with a neutral name, so browsers don't autofill it.
+- N fixed: removed the unlinked "see our compliance notes" phrase; dropped the "in seconds" claim
+  ("to the cent" is what the engine guarantees); wallets described as "where Stripe offers it".
+- N fixed: nav landmarks get their own labels; landing spec runs at 375px and uses a neutral email.
+- Verified live: an anon waitlist insert against the hosted database returns 201 (one row marked
+  "E2E test row (delete)").

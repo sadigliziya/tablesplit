@@ -1,6 +1,6 @@
 # Tablesplit – Handoff Summary (Run 1, 2026-10-22) — in progress
 
-**Current phase:** 6 (dashboard) complete. Next: Phase 7 (landing page, waitlist, legal placeholders).
+**Current phase:** 7 (landing page) complete. Next: Phase 8 (deploy and live verification).
 
 **Pending:** redeploy the 4 Edge Functions in Phase 8 (deployed v1 predates the Phase 4 audit fixes; they
 answer 503 until the Stripe secrets are set, so nothing can be charged with the old code).
@@ -14,6 +14,7 @@ answer 503 until the Stripe secrets are set, so nothing can be charged with the 
 | 4 Edge Functions + Stripe | done (secrets pending) | 4 functions deployed, 2 webhook endpoints registered; 15 Deno tests; real-Stripe integration harness passes (a)(b)(c) locally |
 | 5 Guest app | done | /t/[code] + /demo, de/en/tr, realtime + polling fallback, Payment Element, Playwright 3 tests |
 | 6 Dashboard | done | email-code login, onboarding, QR PDF, live floor view, bill editor (items/void/discount/cash/close/reopen), payments + owner refunds, reports + CSV, roles; Playwright full flow |
+| 7 Landing | done | German-first landing with tap-to-start demo phone, ROI calculator (labelled assumptions), pilot waitlist (consent, honeypot, rate limit), Impressum/Datenschutz/AGB placeholders |
 
 ## Deployment facts (so far)
 - Vercel project renamed `splitwise` → `tablesplit` (same id), framework SvelteKit, root `frontend`,
@@ -26,3 +27,5 @@ answer 503 until the Stripe secrets are set, so nothing can be charged with the 
    `STRIPE_WEBHOOK_SECRET_CONNECT` (reveal the two signing secrets in Stripe → Developers → Webhooks).
 2. Stripe-hosted Connect onboarding (connect.stripe.com) is not reachable from the build environment —
    complete onboarding of the test restaurant with Stripe's test data via the dashboard button.
+3. Test data to clean up in the hosted database: user `e2e-owner@tablesplit.invalid` and its "E2E Bistro …"
+   restaurants, the waitlist row "E2E test row (delete)", and the probe functions `app.probe_noop` / `app.probe_delete`.

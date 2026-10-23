@@ -199,7 +199,7 @@ export const en = {
 	'land.nav.demo': 'Live demo',
 	'land.nav.pilot': 'Become a pilot',
 	'land.nav.login': 'Restaurant login',
-	'land.hero.title': 'Your guests pay at the table. Split fairly, in seconds.',
+	'land.hero.title': 'Your guests pay at the table. Split fairly, to the cent.',
 	'land.hero.body':
 		'A permanent QR code on each table. Guests see the live bill, pick what they had, add a tip and pay with their own phone — no app, no account. You see every table close in real time.',
 	'land.hero.demo': 'Try the live demo',
@@ -214,7 +214,7 @@ export const en = {
 		'Everyone taps what they had, shares a dish, splits evenly or pays the rest. Tax and tip are split fairly to the cent.',
 	'land.how.3.title': 'Pay',
 	'land.how.3.body':
-		'Card, Apple Pay or Google Pay. The money goes to your own Stripe account; the table shows as paid on your dashboard.',
+		'By card, or a wallet such as Apple Pay or Google Pay where Stripe offers it. The money goes to your own Stripe account; the table shows as paid on your dashboard.',
 	'land.pitch.title': 'Built for independent restaurants, cafés and bars',
 	'land.pitch.1': 'No hardware: a printed QR sheet is all you need.',
 	'land.pitch.2':
@@ -223,7 +223,7 @@ export const en = {
 		'Cash and card terminal still work: record them on the dashboard so every open balance stays correct.',
 	'land.pitch.4': 'Pricing is being defined together with our first pilot restaurants.',
 	'land.pitch.fiscal':
-		'Important in Germany: app payments do not replace your TSE-secured cash register. Every payment must still be booked in your POS — see our compliance notes.',
+		'Important in Germany: app payments do not replace your TSE-secured cash register. Every payment must still be booked in your POS.',
 	'land.roi.title': 'Rough time calculator',
 	'land.roi.note':
 		'Every number below is an assumption you can change. We do not claim these values — measure them in your own restaurant.',
@@ -247,6 +247,10 @@ export const en = {
 	'land.footer.privacy': 'Privacy',
 	'land.footer.terms': 'Terms',
 	'land.footer.note': 'MVP in Stripe test mode. No real payments are processed.',
+	'land.hero.start': 'Start live demo',
+	'land.nav.main': 'Main',
+	'land.footer.legal': 'Legal',
+	'land.wait.honeypot': 'Leave this field empty',
 	'legal.placeholder':
 		'PLACEHOLDER TEMPLATE — must be reviewed and completed by a lawyer before launch. Not legal advice.',
 	'error.unit_taken': 'Someone else already took this item.',
