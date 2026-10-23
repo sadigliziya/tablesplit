@@ -74,3 +74,18 @@ Result: 2 B, 7 N. Unit 27/27, Playwright 3/3 (local build against the hosted Sup
 - N fixed: confirmPayment wrapped in try/finally; stepper buttons labelled; failure copy softened.
 - Also fixed during testing: out-of-order RPC responses could show a stale bill → version guard +
   reconcile-after-settle.
+
+## Phase 6 — dashboard (2026-10-23)
+Result: 1 B, 7 N. Unit 33/33, Playwright 4/4 (local build against the hosted Supabase).
+- B fixed: CSV export only quoted separators — a co-owner could name tables `=HYPERLINK(…)` and the
+  formula would run when the export is opened in Excel. Cells starting with `= + - @ TAB CR` now get a
+  leading `'`; `\r` is quoted too. Test added.
+- N fixed: QR sheets and copied links always use the production origin on `*.vercel.app` deployments, so a
+  sheet printed from a preview build stays valid.
+- N fixed: QR PDF no longer fails on Turkish letters the standard PDF font can't encode (ğ/ş/ı are
+  transliterated, anything else becomes `?`). Test added.
+- N fixed: sign-out / user change clears the previous user's restaurant list and role; sign-out errors caught.
+- N fixed: report default date range uses Europe/Berlin calendar days, matching the server grouping.
+- N fixed: live updates no longer reset the VAT dropdown while staff enter an item.
+- N fixed: separate "not found or no access" message instead of "only owners" for missing tables/restaurants.
+- N fixed: login copy no longer says "6-digit" (the field accepts 6–10 digit codes).
